@@ -1,0 +1,3 @@
+some code will be jus copied from webssites as Medium, StackOverflow, and Linux kernel documentation, modbus documentation, arduino offical page.
+We can't use ai, so we will make it in a way it was done before
+We don't have THAT much time to write EVERYTHING from scratch
