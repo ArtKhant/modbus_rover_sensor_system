@@ -1,0 +1,10 @@
+CODEC: operation: MESSAGE ENCODED
+CODEC: operation: CRC Passes
+CODEC: operation: ID extracted
+CODEC: operation: Function extracted
+CODEC: operation: DATA extracted
+====== bit swapped =====
+CODEC: operation: ERROR: CRC failure - data damaged
+CODEC: operation: ID extracted
+CODEC: operation: Function extracted
+CODEC: operation: DATA extracted

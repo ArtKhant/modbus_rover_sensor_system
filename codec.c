@@ -36,19 +36,23 @@ void encode(uint8_t ID, uint8_t function_code, uint16_t * sensor_data, uint8_t *
 
   message[message_length-2] = (crc >>8) & 0xFF;
   message[message_length-1] = crc & 0xFF;
+
+  log_codec_operation(ENCODE_MESSAGE);
 }
 
 uint8_t get_ID(uint8_t * message)
 {
+  log_codec_operation(EXTRACT_ID);
   return message[0];
 }
 
 uint8_t get_function_code(uint8_t * message)
 {
+  log_codec_operation(EXTRACT_FUNCTION);
   return message[1];
 }
 
-void exctract_data(uint8_t * message, uint8_t message_length, uint16_t * sensor_data)
+void extract_data(uint8_t * message, uint8_t message_length, uint16_t * sensor_data)
 {
   int j = 0;
   for(int i = 2; i < message_length - 2; i+=2)
@@ -56,6 +60,7 @@ void exctract_data(uint8_t * message, uint8_t message_length, uint16_t * sensor_
     sensor_data[j] = (message[i]<<8) | message[i+1];
     j++;
   }
+  log_codec_operation(EXTRACT_DATA);
 }
 
 uint16_t calculate_modbus_crc(const uint8_t * data, uint8_t length) //code is same for all articles about modbus crc
@@ -81,21 +86,17 @@ uint16_t calculate_modbus_crc(const uint8_t * data, uint8_t length) //code is sa
 
 bool valid_modbus_crc(const uint8_t * message, uint8_t length)
 {
-  if (length < 2) {
-    printf("Error: Message length is too short to contain CRC.\n");
-    return false; // Not enough data to contain CRC
-  }
-
   uint16_t received_crc = (message[length - 2] << 8) | message[length - 1];
 
   uint16_t calculated_crc = calculate_modbus_crc(message, length - 2);
 
-  printf("=============\n");
-  printf("message crc: %04X\n", received_crc);
-  printf("calculated crc: %04X\n", calculated_crc);
-  printf("=============\n");
-
-  return received_crc == calculated_crc;
+  if(received_crc == calculated_crc)
+  {
+    log_codec_operation(CRC_GOOD);
+    return true;
+  }
+  log_codec_operation(CRC_FAILURE);
+  return false;
 }
 
 // apperently I need to set what enum I return, not enum as type before function, good to know
@@ -104,7 +105,7 @@ message_check_result check_data(const uint8_t * message, uint8_t length)
   //check crc
   if(!valid_modbus_crc(message, length))
   {
-    return CRC_FAILURE;
+    return FAILURE;
   }
   return GOOD;
 }

@@ -5,6 +5,7 @@
 
 #include "codec.h"
 #include "datahandler.h"
+#include "logger.h"
 
 void generate_test_data(uint16_t * sensors_array, int amount_of_sensors) //randomly generatas values
 {
@@ -14,7 +15,7 @@ void generate_test_data(uint16_t * sensors_array, int amount_of_sensors) //rando
     }
 }
 
-int codec_test()
+void codec_tests()
 {
   int amount_of_sensors = 5; // Test number of sensors
   int message_length = 1 + 1 + amount_of_sensors * 2 + 2; // (id + function_code) + sensor_data + crc
@@ -70,7 +71,7 @@ int codec_test()
   printf("\n");
 
 
-  bool is_valid = valid_modbus_crc((uint8_t *)message, message_length);
+  bool is_valid = valid_modbus_crc((uint8_t *)encoded_message, message_length);
 
   printf("Data:\n");
   printf("ID: %02X\n", get_ID(encoded_message));
@@ -78,12 +79,12 @@ int codec_test()
 
   uint16_t extracted_data[(message_length-4)/2];
 
-  exctract_data(encoded_message,message_length ,extracted_data);
+  extract_data(encoded_message,message_length ,extracted_data);
   for (int i = 0; i < amount_of_sensors; i++) {
     printf("Sensor %d: %04X\n", i + 1, sensor_data[i]);
   }
 
-  printf("exctracted sensor data\n");
+  printf("extracted sensor data\n");
 
   for (int i = 0; i < amount_of_sensors; i++) {
     printf("Sensor %d: %04X\n", i + 1, extracted_data[i]);
@@ -94,10 +95,43 @@ int codec_test()
 
   printf("CRC Validation: %s\n", is_valid ? "Valid" : "Invalid");
 
-  return 0;
+  log_text("====== bit swapped =====\n");
+  encoded_message[5] ^= 0x01;
+
+  is_valid = valid_modbus_crc((uint8_t *)encoded_message, message_length);
+
+  printf("Data:\n");
+  printf("ID: %02X\n", get_ID(encoded_message));
+  printf("Function Code: %02X\n", get_function_code(encoded_message));
+
+
+  extract_data(encoded_message,message_length ,extracted_data);
+  for (int i = 0; i < amount_of_sensors; i++) {
+    printf("Sensor %d: %04X\n", i + 1, sensor_data[i]);
+  }
+
+  printf("extracted sensor data\n");
+
+  for (int i = 0; i < amount_of_sensors; i++) {
+    printf("Sensor %d: %04X\n", i + 1, extracted_data[i]);
+  }
+
+  printf("CRC: %04X\n", crc);
+
+
+  printf("CRC Validation: %s\n", is_valid ? "Valid" : "Invalid");
+
+}
+
+void logger_tests()
+{
+  //text
+  log_text("Exple text\n");
+
 }
 
 int main()
 {
-  codec_test();
+  reset_log();
+  codec_tests();
 }

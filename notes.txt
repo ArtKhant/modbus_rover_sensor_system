@@ -25,3 +25,5 @@ also learning how and whe to use enums should be good
 yes, enums are text only at compiler, then they become ints, good
 
 codec is working, I'll start to work with  logger now and datahandler, how to save files in c, never done it
+
+Oh #ifndef helps to avoid include dublications, 
