@@ -1,19 +1,64 @@
-
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "logger.h"
+
+#include "codec.h"
 // This is a simple custom modbus codec, it's not fully modbus, but it will help rover team to have something structured for sensors
 //What this code will do exactly?
 //it will encode and decode data it gets
 // all data for inner use is an array of values (bytes), not simmilar to modbus encoded message
 
 // codec is only same (identical) file between pc and Arduino, obviously
+//Actually no, logger will 
 
 //Codec will only make crc related part
 
-uint16_t calculate_modbus_crc(const uint8_t *data, int length) //code is same for all articles about crc for modbus
+void encode(uint8_t ID, uint8_t function_code, uint16_t * sensor_data, uint8_t * message, uint8_t message_length)
+{
+  message[0] = ID;
+  message[1] = function_code;
+
+  //fill the message array with data
+  uint8_t j = 0;
+  for (int i = 2; i < message_length - 2; i++) {
+    //I had several issus with this part, it skipped parts of data, now I know how to make these things
+
+    message[i] = (sensor_data[j] >> 8) & 0xFF; // High byte of sensor data
+    i++;
+    message[i] = sensor_data[j] & 0xFF; // Low byte of sensor data
+    j++;
+  }
+
+  uint16_t crc = calculate_modbus_crc(message, message_length - 2);
+
+  message[message_length-2] = (crc >>8) & 0xFF;
+  message[message_length-1] = crc & 0xFF;
+}
+
+uint8_t get_ID(uint8_t * message)
+{
+  return message[0];
+}
+
+uint8_t get_function_code(uint8_t * message)
+{
+  return message[1];
+}
+
+void exctract_data(uint8_t * message, uint8_t message_length, uint16_t * sensor_data)
+{
+  int j = 0;
+  for(int i = 2; i < message_length - 2; i+=2)
+  {
+    sensor_data[j] = (message[i]<<8) | message[i+1];
+    j++;
+  }
+}
+
+uint16_t calculate_modbus_crc(const uint8_t * data, uint8_t length) //code is same for all articles about modbus crc
 {
     uint16_t crc = 0xFFFF;
 
@@ -29,56 +74,37 @@ uint16_t calculate_modbus_crc(const uint8_t *data, int length) //code is same fo
         }
     }
 
-    crc = ((crc & 0xFF) << 8) | ((crc >> 8) & 0xFF); // little endian
+    crc = ((crc & 0xFF) << 8) | ((crc >> 8) & 0xFF); // little endian format
 
     return crc;
 }
 
-bool validate_modbus_crc(const uint8_t *message, int length)
+bool valid_modbus_crc(const uint8_t * message, uint8_t length)
 {
-    if (length < 2) {
-        return false; // Not enough data to contain CRC
-    }
+  if (length < 2) {
+    printf("Error: Message length is too short to contain CRC.\n");
+    return false; // Not enough data to contain CRC
+  }
 
-    uint16_t received_crc = (message[length - 2] << 8) | message[length - 1]; //swapping data
-    uint16_t calculated_crc = calculate_modbus_crc(message, length - 2);
+  uint16_t received_crc = (message[length - 2] << 8) | message[length - 1];
 
-    return received_crc == calculated_crc;
+  uint16_t calculated_crc = calculate_modbus_crc(message, length - 2);
+
+  printf("=============\n");
+  printf("message crc: %04X\n", received_crc);
+  printf("calculated crc: %04X\n", calculated_crc);
+  printf("=============\n");
+
+  return received_crc == calculated_crc;
 }
 
-
-//I don't think I need more checks, this system will be used only by inner functions, so idiot here is only one XD
-
-uint16_t generate_test_data(int amount_of_sensors) //randomly generatas values
+// apperently I need to set what enum I return, not enum as type before function, good to know
+message_check_result check_data(const uint8_t * message, uint8_t length)
 {
-    for (int i = 0; i < amount_of_sensors; i++) {
-        uint16_t random_value = rand() % 65536; // Generate a random value between 0 and 65535
-        printf("Sensor %d: %04X\n", i + 1, random_value);
-    }
-}
-
-int main()
-{
-    int amount_of_sensors = 5; // Test number of sensors
-    int message_length = 1 + amount_of_sensors + 1; // (id + function_code) + sensor_data + crc
-
-    uint16_t message[message_length];
-
-    uint8_t id = 0x12;
-    uint8_t function_code = 0x04;
-    uint16_t sensor_data[amount_of_sensors] = generate_test_data(amount_of_sensors);
-    uint16_t crc = calculate_modbus_crc((uint8_t *)message, message_length - 2);
-
-    bool is_valid = validate_modbus_crc((uint8_t *)message, message_length);
-
-    printf("Data:\n");
-    printf("ID: %02X\n", id);
-    printf("Function Code: %02X\n", function_code);
-    for (int i = 0; i < amount_of_sensors; i++) {
-        printf("Sensor %d: %04X\n", i + 1, sensor_data[i]);
-    }
-    printf("CRC: %04X\n", crc);
-
-    printf("CRC Validation: %s\n", is_valid ? "Valid" : "Invalid"); //try to write more of this checks, if/else is too simple and boring, switich too
-    return 0;
+  //check crc
+  if(!valid_modbus_crc(message, length))
+  {
+    return CRC_FAILURE;
+  }
+  return GOOD;
 }

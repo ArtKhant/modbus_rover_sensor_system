@@ -1,3 +1,27 @@
-some code will be jus copied from webssites as Medium, StackOverflow, and Linux kernel documentation, modbus documentation, arduino offical page.
+though process, this whole project themes are new to me, so it will be fun, but messy
+
+
+I will do it old-school way:
+some small portions code will be just copied from webssites as Medium, StackOverflow, and Linux kernel documentation, modbus documentation, arduino offical page, etc
+like crc check, as it is standart, so what is the difference, it is open source
 We can't use ai, so we will make it in a way it was done before
 We don't have THAT much time to write EVERYTHING from scratch
+
+Also I planned to make codec same for pc and arduino, 
+No, it won't, as pc will make a log file, so codec will differ
+
+now we have logger.c that will write logs
+I will use hex as A, B, C, D, E, F:
+CDEC - codec
+DACD - data saving operation
+DAEF - data extration
+DAFF - data failure
+
+I should look at enums, maybe they are better
+Yes, I will use enums, even as HEX is much more fun due to restrictions, but enums are better in all ways
+
+also learning how and whe to use enums should be good
+
+yes, enums are text only at compiler, then they become ints, good
+
+codec is working, I'll start to work with  logger now and datahandler, how to save files in c, never done it
