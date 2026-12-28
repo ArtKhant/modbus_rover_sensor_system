@@ -7,11 +7,11 @@
 #include "datahandler.h"
 #include "logger.h"
 
-void generate_test_data(uint16_t * sensors_array, int amount_of_sensors) //randomly generatas values
+void generate_test_data(uint16_t * array, int amount) //randomly generatas values
 {
-    for (int i = 0; i < amount_of_sensors; i++) {
+    for (int i = 0; i < amount; i++) {
         uint16_t random_value = rand() % 65536; // Generate a random value between 0 and 65535
-        sensors_array[i] = random_value;
+        array[i] = random_value;
     }
 }
 
@@ -130,8 +130,24 @@ void logger_tests()
 
 }
 
+void datahandler_tests()
+{
+  int amount = 10;
+
+  uint16_t sensors[amount];
+  uint16_t measurments[amount];
+
+  generate_test_data(sensors, amount);
+  generate_test_data(measurments, amount);
+  
+  log_text("\ntest of data writings\n");
+  save_data_array(measurments, sensors, amount);
+
+}
+
 int main()
 {
   reset_log();
   codec_tests();
+  datahandler_tests();
 }

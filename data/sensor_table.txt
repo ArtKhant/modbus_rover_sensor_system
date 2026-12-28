@@ -1,0 +1,17 @@
+//ID //Name //Data type //Save Conversion
+10010, Air temperature, int16, /100
+10011, Air humidity, uint16, /1000
+20040, Soil Temperature, int16, /100
+20041, Soil Moisture, uint16, /1000
+20042, Soil conductivity, uint16, /1000
+30060, Gas Methane (CH4), Uint16, X
+30061, Gas Carbon Oxide (CO), Uint16, X
+30062, Gas Carbon Dioxide (CO2), Uint16, X
+30063, Gas Ammonia (NH3), Uint16, X
+30064, Gas Oxygen (O2), Uint16, X
+30065, Gas Ozone (O3), Unit16, X
+40100, Sample salts, Uint16, /1000
+40101, Sample Ph, Uint16, /1000
+50300, Radiation (CPM), Uint16, X
+50301, Radiation dose rate, Uint16, /1000
+50310, UV index, Uint16, X

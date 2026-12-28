@@ -1,6 +1,6 @@
-though process, this whole project themes are new to me, so it will be fun, but messy
+thoughts and ideas notes, this whole project themes are new to me, so it will be fun, but messy
 
-
+AI will be used for search and some clarification of specific parts for deeper understanding of functionality
 I will do it old-school way:
 some small portions code will be just copied from webssites as Medium, StackOverflow, and Linux kernel documentation, modbus documentation, arduino offical page, etc
 like crc check, as it is standart, so what is the difference, it is open source
@@ -27,3 +27,8 @@ yes, enums are text only at compiler, then they become ints, good
 codec is working, I'll start to work with  logger now and datahandler, how to save files in c, never done it
 
 Oh #ifndef helps to avoid include dublications, 
+
+now the interesting part, how to store tables related to sensors and store new data
+
+I used .xml and .json before, but c needs libraries, AI suggests to use CSV, I looked what it is and it's a good idea, simple and should work.
+But xml allows to have separete headers for each sensor, and just store data there, also how to read data for visualisation, whole file? it's an easy, but bad solution, well we will do it this way, and change later

@@ -1,4 +1,4 @@
-CODEC: operation: MESSAGE ENCODED
+CODEC: operation: message encoded
 CODEC: operation: CRC Passes
 CODEC: operation: ID extracted
 CODEC: operation: Function extracted
@@ -8,3 +8,18 @@ CODEC: operation: ERROR: CRC failure - data damaged
 CODEC: operation: ID extracted
 CODEC: operation: Function extracted
 CODEC: operation: DATA extracted
+
+test of data writings
+DATA HANDLER: operation: data recieved
+DATA HANDLER: operation: start writing measurments
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: measurment written
+DATA HANDLER: operation: all measurment are written down
