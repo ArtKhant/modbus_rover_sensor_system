@@ -1,4 +1,6 @@
 thoughts and ideas notes, this whole project themes are new to me, so it will be fun, but messy
+I won't change or delete any previous lines, this will shouw thought process and how code changed in time, and why it looks how it looks
+I understand if noone will want to read this bs, so use ai to summarise this 
 
 AI will be used for search and some clarification of specific parts for deeper understanding of functionality
 I will do it old-school way:
@@ -32,3 +34,24 @@ now the interesting part, how to store tables related to sensors and store new d
 
 I used .xml and .json before, but c needs libraries, AI suggests to use CSV, I looked what it is and it's a good idea, simple and should work.
 But xml allows to have separete headers for each sensor, and just store data there, also how to read data for visualisation, whole file? it's an easy, but bad solution, well we will do it this way, and change later
+
+I will use simple text files, that should be enough, switch to json or xml later, maybe even to some database
+
+
+
+Well, now we have the hardest and most complex part (maybe not) Arduino libs and receiver, this will be fun
+
+I will write core first, to have some foundtation later
+
+I just understand what idiot I was, I should use TWO unums for logger, operation and operation_specification, that's so obvious right now
+
+rewriting will take some time, but it should worth it, I hope it's not a blunder to make it this way
+I thought, no thre's no real need for this, it's better to have two, but I can't find right way to use it without fumbling. One enum we use now then
+
+I will try to write core without threats, in one thread, but maybe will make it work in several, but I don't see a real need in it
+
+it takes slightly more time, but it looks very nice. commands will be uint8_t, not enum, or maybe enum will work better XD,
+
+I will chnge them to enum, to keep this project in somewhat same shape,
+
+ask_slave will ask codec to encode, receiver to send and get, then codec, but to decode, then it will return array of values, not ideal solution, but straightforward one

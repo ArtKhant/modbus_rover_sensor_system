@@ -16,26 +16,26 @@
 
 //Codec will only make crc related part
 
-void encode(uint8_t ID, uint8_t function_code, uint16_t * sensor_data, uint8_t * message, uint8_t message_length)
+void encode(uint8_t ID, uint8_t function_code, uint16_t * data, uint8_t * message_array, uint8_t message_length)
 {
-  message[0] = ID;
-  message[1] = function_code;
+  message_array[0] = ID;
+  message_array[1] = function_code;
 
   //fill the message array with data
   uint8_t j = 0;
   for (int i = 2; i < message_length - 2; i++) {
     //I had several issus with this part, it skipped parts of data, now I know how to make these things
 
-    message[i] = (sensor_data[j] >> 8) & 0xFF; // High byte of sensor data
+    message_array[i] = (data[j] >> 8) & 0xFF; // High byte of sensor data
     i++;
-    message[i] = sensor_data[j] & 0xFF; // Low byte of sensor data
+    message_array[i] = data[j] & 0xFF; // Low byte of sensor data
     j++;
   }
 
-  uint16_t crc = calculate_modbus_crc(message, message_length - 2);
+  uint16_t crc = calculate_modbus_crc(message_array, message_length - 2);
 
-  message[message_length-2] = (crc >>8) & 0xFF;
-  message[message_length-1] = crc & 0xFF;
+  message_array[message_length-2] = (crc >>8) & 0xFF;
+  message_array[message_length-1] = crc & 0xFF;
 
   log_codec_operation(ENCODE_MESSAGE);
 }

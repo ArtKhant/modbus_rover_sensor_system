@@ -1,6 +1,8 @@
 codec DONE
-logger ~DONE
-datahandler
+logger ~DONE will be updated
+datahandler DONE
+
+core no receiver DONE
 
 simulated tests
 

@@ -8,8 +8,6 @@
 #include "logger.h"
 
 
-// codec related logs
-// Maybe using log text in each would be better, I don't know
 void log_codec_operation(codec_operation_type operation)
 {
   FILE * log;
@@ -35,7 +33,7 @@ void log_codec_operation(codec_operation_type operation)
   fclose(log);
 }
 
-//data related operations
+//datahandler related operations
 void log_data_operation(data_operation_type operation)
 {
   FILE * log;
@@ -56,6 +54,37 @@ void log_data_operation(data_operation_type operation)
 
   fclose(log);
 }
+
+void log_core_operation(core_operation_type operation)
+{
+  FILE * log;
+
+  log = fopen("log/log.txt", "a");
+
+  fprintf(log, "CORE: ");
+  fprintf(log, "operation: ");
+
+  switch (operation) // looks good
+  {
+    case CORE_SEND_REQUEST: fprintf(log, "request sended\n"); break;
+    case GOT_INFO: fprintf(log, "data recieved\n"); break;
+    case ENCODING: fprintf(log, "encoding message -> codec\n"); break;
+    case DECODING: fprintf(log, "decoding messsage -> codec\n"); break;
+    case SAVING: fprintf(log, "data saving asked -> data handler\n"); break;
+    case FLAGGING: fprintf(log, "slave flagged\n"); break;
+    case UPDATE_SLAVES_ARRAY: fprintf(log, "array of slaves is updated\n"); break;
+    case UPDATE_SLAVE_MEASURMENTS: fprintf(log, "measurments of slave are updated\n"); break;
+    case UPDATE_SLAVES_MEASURMENTS: fprintf(log, "measurments of slaves are updated\n"); break;
+    case UPDATE_SLAVES_AMOUNT: fprintf(log, "amount of slaves is updated\n"); break;
+    case INITIALISE_SLAVES_BEGIN: fprintf(log, "slaves initialisation starts\n"); break;
+    case INITIALISE_SLAVES_FINISH: fprintf(log, "slaves are initialised\n"); break;
+    default: fprintf(log, "WARNING: uncnown operation\n"); break;
+  }
+
+  fclose(log);
+}
+
+
 //additional data
 void log_text(const char * text)
 {
@@ -64,6 +93,18 @@ void log_text(const char * text)
   log = fopen("log/log.txt", "a");
   
   fprintf(log, text);
+  
+  fclose(log);
+}
+
+void log_text_n(const char * text)
+{
+  FILE * log;
+
+  log = fopen("log/log.txt", "a");
+  
+  fprintf(log, text);
+  fprintf(log, "\n");
   
   fclose(log);
 }

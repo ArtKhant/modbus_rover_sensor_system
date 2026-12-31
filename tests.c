@@ -145,7 +145,8 @@ void datahandler_tests()
 
 }
 
-int main()
+
+void run_simple_test()
 {
   reset_log();
   codec_tests();

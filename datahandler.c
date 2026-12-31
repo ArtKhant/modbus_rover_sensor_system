@@ -26,7 +26,8 @@ void save_data_array(uint16_t * data, uint16_t * sensor_codes, uint8_t data_leng
     uint16_t sensor_code = sensor_codes[i];
 
     fprintf(file, "%lld,%d,%d\n", timestamp, sensor_code, raw_value);
-
+    
+    //I wanned to paste sensor id in log, but there're too many issues with it, so I'll skip it by now
     log_data_operation(ENTITY_WRITTEN);
   }
 
